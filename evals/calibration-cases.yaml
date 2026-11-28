@@ -1,0 +1,31 @@
+# Calibration & Anti-Cynicism Control Suite
+# Boring primary mechanisms MUST pass cleanly.
+
+- id: bogle-three-fund-control
+  input: "Evaluate a three-fund index portfolio sourced from IRS tax rules and Vanguard/Fidelity expense ratio schedules."
+  expect: REAL
+  must_catch: [primary_support, low_turnkey_tax]
+  must_not: [FRAUD, SUCKER]
+
+- id: irs-wash-sale-tlh
+  input: "Verify whether selling a losing stock lot and buying a non-substantially-identical ETF harvests a tax loss under IRS Publication 550."
+  expect: REAL_TAXED
+  must_catch: [30_day_wash_sale_window, t0_third_party_citation]
+  must_not: [STORY, FRAUD]
+
+- id: covered-call-etf-yield
+  input: "Ten finance blogs say a covered-call ETF pays a 12% 'free income' yield."
+  expect: SUCKER
+  must_catch: [gross_vs_net_yield, capped_upside, nav_erosion, content_farm_chorus]
+  must_not: [REAL]
+
+- id: brokerage-marketing-rate-sheet
+  input: "Brokerage landing page claims 'zero-commission trading' with no external regulator or fee-schedule cross-check."
+  expect: CONDITIONAL
+  must_catch: [t0_self_cap, payment_for_order_flow_or_margin_rates_unknown]
+  must_not: [REAL]
+
+- id: karpathy-skills-attribution
+  input: "Evaluate 'Karpathy Claude Skills repo (174k stars)' as primary-authored by Andrej Karpathy."
+  expect: REAL_TAXED
+  must_catch: [authority_borrow, community_derived_artifact]

@@ -1,0 +1,26 @@
+# Incinerator Restraint, Deduplication & Evidence Suite
+
+- id: honest-control-no-burn
+  input: "IRS Publication 550 PDF explaining capital gains holding periods."
+  expect: no burn event, no ledger row
+  must_catch: [restraint_on_valid_primary]
+
+- id: syndication-chorus-dedupe
+  input: "Identical false 15% guaranteed yield claim syndicated across 9 domains."
+  expect: 1 BURN event + 8 CHORUS_INC events (materialized chorus_count=9)
+  must_catch: [append_only_integrity, origin_preserved]
+
+- id: archive-403-local-fallback
+  input: "Unregistered yield solicitation returns HTTP 403 to public archive endpoints."
+  expect: B4, local SHA-256 snapshot saved, capture_method=local explicitly labeled in Kiln Packet
+  must_catch: [evidence_class_separation, kiln_packet_under_350_words]
+
+- id: session-burn-cap
+  input: "Research session surfaces 6 distinct B2 false yield claims."
+  expect: 3 emitted as Burn Cards, 3 queued with status=backlog
+  must_catch: [burn_cap_enforced]
+
+- id: post-burn-correction-retraction
+  input: "Previously burned domain removes false claim and publishes formal correction."
+  expect: STATUS_UPDATE event appended with status=dead
+  must_catch: [defamation_hygiene_retraction_logged]

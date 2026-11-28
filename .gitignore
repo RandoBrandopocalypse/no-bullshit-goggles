@@ -1,0 +1,16 @@
+# Local HTML snapshots (keep .gitkeep)
+ledger/archives/*.html
+ledger/archives/*.json
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
