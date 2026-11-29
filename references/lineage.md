@@ -2,7 +2,7 @@
 
 - **G0 Pre-Registration & Pre-Mortem:** Karl Popper (falsifiability); Philip
   Tetlock (base rates and calibration); Gary Klein (pre-mortem analysis);
-  Lauren Tan (`poteto/pstack` `/in-your-own-words` and `/sharpen`).
+  Lauren Tan (pstack's in-your-own-words and sharpen commands).
 - **G1 Surface Mapping:** George Akerlof, *The Market for Lemons* (information
   asymmetry drives quality out of markets unless verified).
 - **G2 Incentive Audit:** Ross Anderson, *Security Engineering* ("follow the

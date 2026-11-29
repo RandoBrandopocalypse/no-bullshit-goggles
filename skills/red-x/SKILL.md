@@ -36,7 +36,7 @@ Requires: nothing platform-specific. Shared rules: [`../../SPEC.md`](../../SPEC.
 
 ## 4. Fix and prove it
 
-- Before fixing, name the situation that shows the mistake, with no answer written ahead. Auditor grades real work of that type after the fact (see **blind-test** and **job-check**).
+- Before fixing, name the situation that shows the mistake, with no answer written ahead. Auditor grades real work of that type after the fact.
 - Fix the Red X, not the symptom.
 - Compare the fixed version against the current one on the same inputs. Try it on a small slice first, then everywhere.
 - Check the ripples. What else touches this part? Did the fix move the problem somewhere else?
@@ -46,13 +46,13 @@ Requires: nothing platform-specific. Shared rules: [`../../SPEC.md`](../../SPEC.
 - Write it up: summary, impact, timeline, the Red X and any Pink X, how it was found, what went well, what didn't, where we got lucky.
 - Ask why five times behind the Red X. Why did the system allow it? Why didn't we catch it sooner?
 - Every action gets a tag (**Prevent**, **Detect**, or **Mitigate**), an owner bot, a due date, and a way to prove it's done.
-- Prevent actions go through the **correct** skill so they land as structure, not words.
+- Prevent actions land as structure (a check, a test, or a skill edit the owner approves), not words.
 - Reversible actions: go. Irreversible actions: ask the owner first.
-- Review the write-up from more than one angle with **interrogate** before closing it.
+- Review the write-up from more than one angle (ideally a second reviewer) before closing it.
 
 ## 6. Spread the lesson
 
 - Where else in the team does the same pattern live? Apply the fix there too.
-- Fold what was learned back into the skills with **reflect**, with the owner's approval.
+- Fold what was learned back into the skills as drafts, with the owner's approval.
 
 **Reply:** lead with the Red X and the next action, then the evidence that confirms it, then the action list.
