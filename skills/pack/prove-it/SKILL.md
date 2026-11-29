@@ -5,7 +5,7 @@ description: >-
   before any 'done' report, before passing results to the owner, or when the owner
   says prove it.
 ---
-Requires: nothing platform-specific. Shared rules: [`../../SPEC.md`](../../SPEC.md).
+Requires: nothing platform-specific. Shared rules: [`../../../SPEC.md`](../../../SPEC.md).
 # Prove it
 
 Unverified work has unknown correctness. Check the real thing directly.

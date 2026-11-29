@@ -1,11 +1,11 @@
-"""F07, F08, F19, F20: goggles_lint correctness and real CLI. Test plan section E."""
+"""F07, F08, F19, F20: source_lint correctness and real CLI. Test plan section E."""
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
 from _util import REPO, run
-import goggles_lint as gl
+import source_lint as gl
 
 
 class HostTests(unittest.TestCase):  # F08
@@ -69,27 +69,27 @@ class AffiliateTests(unittest.TestCase):  # F20
 class NamingAndCliTests(unittest.TestCase):  # F07
     def test_shingle_jaccard_named_honestly(self):
         self.assertEqual(gl.shingle_jaccard("guaranteed 12% yield", "guaranteed 12% yield"), 1.0)
-        src = (REPO / "scripts" / "goggles_lint.py").read_text()
+        src = (REPO / "scripts" / "source_lint.py").read_text()
         self.assertNotIn("MinHash ", src.replace("not MinHash", ""))
 
     def test_lint_cli_url_and_html_file(self):
         with tempfile.TemporaryDirectory() as d:
             h = Path(d) / "p.html"; h.write_text("<p>The <i>fee</i> is 2%.</p>")
             links = Path(d) / "l.txt"; links.write_text("https://bit.ly/a\n")
-            p = run(REPO / "scripts" / "goggles_lint.py", "lint", "--url", "https://www.irs.gov/p", "--html-file", h,
+            p = run(REPO / "scripts" / "source_lint.py", "lint", "--url", "https://www.irs.gov/p", "--html-file", h,
                     "--quote", "The fee is 2%.", "--outbound-file", links)
             self.assertEqual(p.returncode, 0, p.stderr)
             out = json.loads(p.stdout)
             self.assertEqual(out["tier"]["tier_hint"], "S0")
             self.assertIs(out["quote"]["value"], True)
             self.assertEqual(out["affiliate"]["value"], "unknown")
-            p = run(REPO / "scripts" / "goggles_lint.py", "lint", "--url", "https://x.example", "--html-file", Path(d) / "missing.html", "--quote", "q")
+            p = run(REPO / "scripts" / "source_lint.py", "lint", "--url", "https://x.example", "--html-file", Path(d) / "missing.html", "--quote", "q")
             self.assertEqual(p.returncode, 2)
             self.assertNotIn("Traceback", p.stderr)
 
     def test_self_test_both_spellings(self):
         for args in (["self-test"], ["--self-test"]):
-            self.assertEqual(run(REPO / "scripts" / "goggles_lint.py", *args).returncode, 0)
+            self.assertEqual(run(REPO / "scripts" / "source_lint.py", *args).returncode, 0)
 
 
 if __name__ == "__main__":

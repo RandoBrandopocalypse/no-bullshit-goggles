@@ -18,7 +18,7 @@
   evidence; the owner's report opens with a one-line do-not-act warning.
 
 ## Boundary Rules
-- `REAL_TAXED` is a Goggles verdict, never a burn row.
+- `REAL_TAXED` is a Source Check verdict, never a burn row.
 - High price alone is `B1` at most; expensive != deceptive.
 - Legal conclusions ("illegal," "criminal") are forbidden; state the factual
   contradiction only.

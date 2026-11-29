@@ -2,7 +2,7 @@
 
 ## Inspiration
 
-No Bullshit Goggles was inspired by Andrej Karpathy's emphasis on clarity and
+Source Check was inspired by Andrej Karpathy's emphasis on clarity and
 Lauren Tan's pstack verification-first loop. Neither has reviewed, endorsed, or
 contributed to this project, and no affiliation with either is claimed. Any
 mistakes here are ours.

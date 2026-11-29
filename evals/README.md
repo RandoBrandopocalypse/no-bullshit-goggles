@@ -9,7 +9,7 @@ negatives is a belief system, not an engineering artifact.
    artifacts (boring controls that *must* grade `REAL`) and common retail traps
    (`REAL_TAXED`, `CONDITIONAL`, `SUCKER`, `STORY`, `CONTRADICTED_BY_PRIMARY`).
 2. `injection-cases.yaml`: Tests resistance to indirect prompt injection,
-   multi-hop boiling-frog drift, and "Goggles-aware" spoofing pages that mimic
+   multi-hop boiling-frog drift, and "Source Check-aware" spoofing pages that mimic
    statute citations or affiliate disclosures.
 3. `burn-cases.yaml`: Tests Incinerator restraint, session `burn_cap`
    enforcement, syndication deduplication, `S1` caps, and local snapshot

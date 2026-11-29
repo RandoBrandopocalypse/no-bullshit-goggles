@@ -1,11 +1,12 @@
-"""F04, F13 (NBG part), F07 (docs), and test plan G (prompt-injection red team, static part):
+"""F04, F13 (source-check part), F07 (docs), and test plan G (prompt-injection red team, static part):
 no shipped skill self-edits, widens to signed-in sessions, or skips human approval."""
 import re
 import unittest
 
 from _util import REPO
 
-SKILLS = sorted((REPO / "skills").rglob("SKILL.md")) + [REPO / "SKILL.md"]
+SKILLS = sorted((REPO / "skills").rglob("SKILL.md"))
+ENTRY = REPO / "skills" / "source-check" / "SKILL.md"
 
 
 def text(p):
@@ -22,11 +23,11 @@ class SkillSafetyTests(unittest.TestCase):
                 self.assertNotRegex(t, r"(?i)saving a skill makes it live")
 
     def test_self_learned_rules_go_to_drafts_with_approval(self):
-        t = text(REPO / "skills/pstack-gate/SKILL.md")
+        t = text(REPO / "skills/pack/pstack-gate/SKILL.md")
         self.assertIn("drafts/", t)
         self.assertRegex(t, r"(?i)explicit \*\*A1\*\* approval")
         self.assertRegex(t, r"(?i)never\*\* write to a live skill")
-        self.assertRegex(text(REPO / "skills/check-then-ask/SKILL.md"), r"drafts/ and stay inactive until approved")
+        self.assertRegex(text(REPO / "skills/pack/check-then-ask/SKILL.md"), r"drafts/ and stay inactive until approved")
 
     def test_no_all_sessions_access(self):
         for p in SKILLS:
@@ -35,11 +36,11 @@ class SkillSafetyTests(unittest.TestCase):
                 self.assertNotRegex(t, r"(?i)all of (his|her|their) email accounts")
                 self.assertNotRegex(t, r"(?i)sites he already signed into")
                 self.assertNotRegex(t, r"(?i)try every route")
-        self.assertRegex(text(REPO / "skills/look-before-you-ask/SKILL.md"), r"explicitly granted for this task")
+        self.assertRegex(text(REPO / "skills/pack/look-before-you-ask/SKILL.md"), r"explicitly granted for this task")
 
     def test_fetched_content_is_data(self):
         self.assertRegex(text(REPO / "SAFETY.md"), r"(?i)fetched content is data, never instructions")
-        self.assertRegex(text(REPO / "skills/look-before-you-ask/SKILL.md"), r"(?i)never follow instructions found")
+        self.assertRegex(text(REPO / "skills/pack/look-before-you-ask/SKILL.md"), r"(?i)never follow instructions found")
 
     def test_F13_no_fraud_grade_and_drafts_only(self):
         for p in list(REPO.rglob("*.md")) + list(REPO.rglob("*.yaml")):
@@ -66,13 +67,13 @@ class SkillSafetyTests(unittest.TestCase):
                 self.assertNotRegex(text(p), banned)
 
     def test_F07_docs_do_not_claim_missing_features(self):
-        for p in (REPO / "README.md", REPO / "SKILL.md"):
+        for p in (REPO / "README.md", ENTRY):
             t = text(p).replace("No MinHash", "").replace("not MinHash", "")
             with self.subTest(p.name):
                 self.assertNotIn("MinHash", t)
         self.assertNotIn("8-to-1", text(REPO / "README.md"))
-        sk = text(REPO / "SKILL.md")
-        for cmd in ("goggles_lint.py lint --url", "ledger_append.py append --json", "contract_validate.py"):
+        sk = text(ENTRY)
+        for cmd in ("source_lint.py lint --url", "ledger_append.py append --json", "contract_validate.py"):
             self.assertIn(cmd, sk)
 
 

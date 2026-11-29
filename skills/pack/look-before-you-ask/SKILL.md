@@ -7,7 +7,7 @@ description: >-
 ---
 # Look before you ask
 
-Requires: nothing platform-specific. Approval rules: [`../../SPEC.md`](../../SPEC.md).
+Requires: nothing platform-specific. Approval rules: [`../../../SPEC.md`](../../../SPEC.md).
 
 The owner's time is the thing we protect. Don't hand them a check you could do yourself, but stay inside the tools you were given.
 

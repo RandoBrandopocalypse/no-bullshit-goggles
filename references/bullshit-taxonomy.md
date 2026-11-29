@@ -37,7 +37,7 @@ geometry of the trap.
 13. **Moving Goalpost** — Success criteria redefined post-hoc after failure.
     *Counter:* Enforce write-locked `G0` slots written pre-execution.
 14. **Affiliate Tell** — Ranked list ordered by commission payout. *Counter:*
-    Run `goggles_lint.py` link scan and discount monetized rankings.
+    Run `source_lint.py` link scan and discount monetized rankings.
 15. **Free Lunch That Costs** — "Risk-free" arbitrage hiding capital lockup,
     margin call risk, or eligibility gates. *Counter:* Price every hidden input.
 16. **Specificity Theatre** — False precision ("87.34% win rate") masking a

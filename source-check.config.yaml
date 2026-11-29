@@ -1,4 +1,4 @@
-# No Bullshit Goggles v1.0 Configuration
+# Source Check v1.0 Configuration
 
 version: "1.1.0"
 
@@ -10,7 +10,7 @@ gates:
   cap_s1_only_at: "CONDITIONAL"
 
 handoff:
-  schema_version: "nbg.handoff/1"
+  schema_version: "source-check.handoff/1"
   default_ttl_hours: 168            # 7 days default expiry on verified rules
   require_human_ack_on_irreversible: true
   allowed_capabilities: ["read", "compute", "stage"]
@@ -24,9 +24,9 @@ incinerator:
   # hard ceiling on B2+ items surfaced per session
   burn_cap: 3
   # append-only event log
-  ledger_path: ".nbg/private/burn-ledger.tsv"   # gitignored
+  ledger_path: ".source-check/private/burn-ledger.tsv"   # gitignored
   # local snapshot fallback directory when public archives block fetch
-  local_archive_dir: ".nbg/private/archives"   # gitignored; self-attested evidence
+  local_archive_dir: ".source-check/private/archives"   # gitignored; self-attested evidence
   # require public archive URL OR local SHA-256 snapshot before B1+ emission
   require_snapshot: true
   # never post; Burn Cards are private notes for the owner

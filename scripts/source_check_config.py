@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load goggles.config.yaml with the standard library (PyYAML used if installed).
+"""Load source-check.config.yaml with the standard library (PyYAML used if installed).
 
 Supports the subset the shipped config uses: nested mappings by indentation,
 scalars (str/int/float/bool/null), quoted strings, inline [a, b] lists, and
@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_CONFIG = REPO_ROOT / "goggles.config.yaml"
+DEFAULT_CONFIG = REPO_ROOT / "source-check.config.yaml"
 
 
 def _scalar(raw: str):

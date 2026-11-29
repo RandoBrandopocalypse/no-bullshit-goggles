@@ -6,12 +6,12 @@ description: >-
   check and claim it in the shared claims file so two agents never do the same
   work.
 ---
-Requires: nothing platform-specific. Shared rules: [`../../SPEC.md`](../../SPEC.md).
+Requires: nothing platform-specific. Shared rules: [`../../../SPEC.md`](../../../SPEC.md).
 # Claim before build
 
 Why: when several agents work in parallel, two of them will eventually start the same job. Asking the owner fewer duplicate questions does not stop duplicate work. A single append-only claims file is the cheapest lock: one line before work starts makes overlap visible, and the history shows who did what.
 
-Protocol: the single claims spec in [`../../SPEC.md`](../../SPEC.md#3-claims-one-protocol), implemented by `claim_lock.py` from the companion `org-alignment` repo (`claim.sh` wrapper, or `python claim_lock.py` on any OS). Don't hand-write claim lines; the tool allocates ids, holds the lock and appends to `claims.jsonl`.
+Protocol: the single claims spec in [`../../../SPEC.md`](../../../SPEC.md#3-claims-one-protocol), implemented by `claim_lock.py` from the companion `org-alignment` repo (`claim.sh` wrapper, or `python claim_lock.py` on any OS). Don't hand-write claim lines; the tool allocates ids, holds the lock and appends to `claims.jsonl`.
 States: `open`, `released`, `done`, `dropped`.
 
 **Your own Instructions' write scope wins over every step here.** If they don't let you write to the claims file, ask the coordinator agent to claim it for you.

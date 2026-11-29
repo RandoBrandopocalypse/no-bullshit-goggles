@@ -16,7 +16,7 @@ def run(*args, env=None, cwd=REPO):
 
 def text_files(root=REPO, exts=(".md", ".py", ".json", ".yaml", ".yml", ".txt", ".sh")):
     for p in sorted(root.rglob("*")):
-        if ".git" in p.parts or ".nbg" in p.parts or "__pycache__" in p.parts:
+        if ".git" in p.parts or ".source-check" in p.parts or "__pycache__" in p.parts:
             continue
         if p.is_file() and p.suffix in exts:
             yield p

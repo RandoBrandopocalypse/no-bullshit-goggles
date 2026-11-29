@@ -8,7 +8,7 @@ from pathlib import Path
 
 from _util import REPO, run
 import ledger_append as la
-import nbg_config
+import source_check_config
 
 
 def _burn(path, q):
@@ -66,12 +66,12 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(sum(1 for r in la.load_rows(self.p) if r["id"] == "BURN-1"), 1)
 
     def test_F13_ledger_private_by_default(self):
-        cfg = nbg_config.load_config()["incinerator"]
+        cfg = source_check_config.load_config()["incinerator"]
         self.assertEqual(cfg["visibility"], "private")
         self.assertIs(cfg["auto_post"], False)
         self.assertIs(cfg["auto_file"], False)
-        self.assertTrue(cfg["ledger_path"].startswith(".nbg/"))
-        self.assertIn(".nbg/", (REPO / ".gitignore").read_text())
+        self.assertTrue(cfg["ledger_path"].startswith(".source-check/"))
+        self.assertIn(".source-check/", (REPO / ".gitignore").read_text())
         self.assertEqual(la.default_ledger_path(), REPO / cfg["ledger_path"])  # F07: config is really read
 
 

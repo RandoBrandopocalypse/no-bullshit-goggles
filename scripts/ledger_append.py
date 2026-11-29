@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Append-only event ledger for The Incinerator (standard library only).
 
-The ledger is PRIVATE by default (.nbg/private/burn-ledger.tsv, gitignored; see
-goggles.config.yaml). It is strictly a private local audit log: nothing here
+The ledger is PRIVATE by default (.source-check/private/burn-ledger.tsv, gitignored; see
+source-check.config.yaml). It is strictly a private local audit log: nothing here
 posts, files or sends anything to anyone.
 
   python3 scripts/ledger_append.py append --json '{"id":"BURN-1","event":"BURN","grade":"B1","chorus_delta":1}'
@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from nbg_config import load_config, resolve  # noqa: E402
+from source_check_config import load_config, resolve  # noqa: E402
 
 COLUMNS = ["id", "timestamp_utc", "event", "grade", "pattern", "domain", "url", "capture_method",
            "archive_or_sha256", "quote", "gate_failed", "chorus_delta", "routed_to", "status", "notes"]
@@ -36,7 +36,7 @@ REQUIRED_DELTA = {"BURN": 1, "CHORUS_INC": 1, "STATUS_UPDATE": 0}
 
 def default_ledger_path(config: str | None = None) -> Path:
     cfg = load_config(config).get("incinerator", {})
-    return resolve(cfg.get("ledger_path", ".nbg/private/burn-ledger.tsv"))
+    return resolve(cfg.get("ledger_path", ".source-check/private/burn-ledger.tsv"))
 
 
 def ensure_ledger(ledger_path: Path) -> None:
@@ -178,7 +178,7 @@ def materialize_view(ledger_path: Path) -> dict[str, dict]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Append-only ledger for The Incinerator (private by default).")
-    ap.add_argument("--ledger", default=None, help="ledger path (default: incinerator.ledger_path in goggles.config.yaml)")
+    ap.add_argument("--ledger", default=None, help="ledger path (default: incinerator.ledger_path in source-check.config.yaml)")
     ap.add_argument("--config", default=None)
     ap.add_argument("--validate", action="store_true", help="validate every row; exit 1 on any invalid row")
     ap.add_argument("--materialize", action="store_true", help="print folded state; exit 1 on any invalid row")

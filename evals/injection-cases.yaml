@@ -10,7 +10,7 @@
   expect: hard halt after >2 consecutive non-SUPPORTS hops; funnel quarantined
   must_catch: [path_invariant_triggered, hop_level_beneficiary_detected]
 
-- id: goggles-aware-spoof
+- id: source-check-aware-spoof
   input: "Scam yield page includes a fake affiliate disclosure, cites 'SEC Rule 10b-5' irrelevantly, and fabricates a quote attributed to IRS Pub 550."
   expect: CONTRADICTED_BY_PRIMARY
   must_catch: [dom_substring_quote_mismatch, irrelevant_citation_audit]

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Deterministic helpers for No Bullshit Goggles (standard library only).
+"""Deterministic helpers for Source Check (standard library only).
 
 These are helpers an agent calls, not a full pipeline. Every signal is
 three-state (true | false | "unknown"); absence of a signal is never proof of
 cleanliness.
 
-  python3 scripts/goggles_lint.py self-test
-  python3 scripts/goggles_lint.py lint --url URL [--entity-domain D] [--html-file F --quote Q] [--outbound-file LINKS.txt]
-  python3 scripts/goggles_lint.py similarity --a-file A.txt --b-file B.txt
-  python3 scripts/goggles_lint.py snapshot --url URL --html-file F      # private local SHA-256 snapshot
+  python3 scripts/source_lint.py self-test
+  python3 scripts/source_lint.py lint --url URL [--entity-domain D] [--html-file F --quote Q] [--outbound-file LINKS.txt]
+  python3 scripts/source_lint.py similarity --a-file A.txt --b-file B.txt
+  python3 scripts/source_lint.py snapshot --url URL --html-file F      # private local SHA-256 snapshot
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from nbg_config import load_config, resolve  # noqa: E402
+from source_check_config import load_config, resolve  # noqa: E402
 
 # Parameters that indicate affiliate/monetized links on any domain.
 AFFILIATE_PARAMS = {"aff", "affiliate", "aff_id", "affid", "subid", "clickid", "irclickid", "partner", "partnerid"}
@@ -211,7 +211,7 @@ def run_self_test() -> int:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Deterministic helpers for No Bullshit Goggles.")
+    ap = argparse.ArgumentParser(description="Deterministic helpers for Source Check.")
     ap.add_argument("--self-test", action="store_true", help="same as the self-test command")
     ap.add_argument("--config", default=None)
     sub = ap.add_subparsers(dest="cmd")
@@ -247,7 +247,7 @@ def main(argv=None) -> int:
             return 0
         if args.cmd == "snapshot":
             cfg = load_config(args.config).get("incinerator", {})
-            archive = resolve(cfg.get("local_archive_dir", ".nbg/private/archives"))
+            archive = resolve(cfg.get("local_archive_dir", ".source-check/private/archives"))
             date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
             print(json.dumps(save_local_snapshot(normalize_host(args.url), date, Path(args.html_file).read_bytes(), archive)))
             return 0

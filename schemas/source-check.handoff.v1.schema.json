@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "nbg.handoff/1",
-  "title": "No Bullshit Goggles execution handoff contract v1 (signed)",
+  "$id": "source-check.handoff/1",
+  "title": "Source Check execution handoff contract v1 (signed)",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -17,7 +17,7 @@
   ],
   "properties": {
     "contract": {
-      "const": "nbg.handoff/1"
+      "const": "source-check.handoff/1"
     },
     "verification_id": {
       "type": "string",

@@ -5,7 +5,7 @@ description: >-
   percentage, a gap, or a coverage claim) before it reaches the owner or drives a
   decision. Use whenever a number matters.
 ---
-Requires: nothing platform-specific. Shared rules: [`../../SPEC.md`](../../SPEC.md).
+Requires: nothing platform-specific. Shared rules: [`../../../SPEC.md`](../../../SPEC.md).
 # Check the number
 
 A wrong number that looks right is more dangerous than an obvious error. Answer every question below with evidence before reporting the figure.

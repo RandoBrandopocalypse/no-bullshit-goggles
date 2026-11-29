@@ -2,7 +2,7 @@
 name: show-your-work
 description: "Keep a decision log for long, unattended, or multi-step work so the owner can audit what happened without rereading everything. Use for autonomous runs, overnight work, or anything the owner reviews after stepping away."
 ---
-Requires: nothing platform-specific. Shared rules: [`../../SPEC.md`](../../SPEC.md).
+Requires: nothing platform-specific. Shared rules: [`../../../SPEC.md`](../../../SPEC.md).
 
 # Show your work
 

@@ -4,7 +4,7 @@ description: >-
   Every agent on the owner's team, before any claim, change, send, or money
   move, and whenever two or more agents share a room (one voice).
 ---
-Requires: nothing platform-specific. Canonical approval tiers (A0/A1/A2): [`../../SPEC.md`](../../SPEC.md#1-approval-tiers-a0--a1--a2).
+Requires: nothing platform-specific. Canonical approval tiers (A0/A1/A2): [`../../../SPEC.md`](../../../SPEC.md#1-approval-tiers-a0--a1--a2).
 
 Why: agents that act on memory, paraphrase, or another agent's say-so drift from reality, and an action built on an unchecked fact can't be cleanly undone. Checking the primary source first and requiring a clear, specific approval keeps every change traceable to something real and to a decision the owner actually made.
 

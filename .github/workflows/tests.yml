@@ -20,11 +20,11 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Helper self-test
-        run: python scripts/goggles_lint.py self-test
+        run: python scripts/source_lint.py self-test
       - name: Quickstart works today (fresh signed sample)
         shell: bash
         run: |
-          export NBG_HMAC_KEY="ci-only-key-$(python -c 'import secrets;print(secrets.token_hex(16))')"
+          export SOURCE_CHECK_HMAC_KEY="ci-only-key-$(python -c 'import secrets;print(secrets.token_hex(16))')"
           python scripts/make_sample_contract.py --ttl 7d
           python scripts/contract_validate.py contracts/sample.handoff.json --agent-tools read,compute
           python scripts/ledger_append.py --validate

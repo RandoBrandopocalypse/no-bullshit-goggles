@@ -1,5 +1,5 @@
 {
-  "contract": "nbg.handoff/1",
+  "contract": "source-check.handoff/1",
   "grade": "CONDITIONAL",
   "rule": {
     "id": "everyday.quote_approval",

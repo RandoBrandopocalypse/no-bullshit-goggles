@@ -4,8 +4,8 @@
   python3 scripts/make_sample_contract.py --ttl 7d                # writes contracts/sample.handoff.json
   python3 scripts/make_sample_contract.py --ttl 2h --now 2030-01-01T00:00:00Z --out /tmp/c.json
 
-Creates a local HMAC key at .nbg/hmac.key (gitignored, mode 0600) if none
-exists and NBG_HMAC_KEY is not set. Never commit the key.
+Creates a local HMAC key at .source-check/hmac.key (gitignored, mode 0600) if none
+exists and SOURCE_CHECK_HMAC_KEY is not set. Never commit the key.
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def parse_ttl(raw: str) -> timedelta:
 
 
 def ensure_key(key_file: Path) -> bytes:
-    if os.environ.get("NBG_HMAC_KEY") or key_file.exists():
+    if os.environ.get("SOURCE_CHECK_HMAC_KEY") or key_file.exists():
         return load_key(key_file)
     key_file.parent.mkdir(parents=True, exist_ok=True)
     key_file.write_text(secrets.token_hex(32) + "\n", encoding="utf-8")

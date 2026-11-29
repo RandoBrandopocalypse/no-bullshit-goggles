@@ -16,6 +16,6 @@ Thumbs.db
 .idea/
 
 # Local signing key, generated sample contracts, private Incinerator data
-.nbg/
+.source-check/
 contracts/sample.handoff.json
 *.pyc

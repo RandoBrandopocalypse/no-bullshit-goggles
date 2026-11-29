@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validator for nbg.handoff/1 contracts (standard library only).
+"""Validator for source-check.handoff/1 contracts (standard library only).
 
 What it checks, in order (first failure wins, nothing is staged downstream):
-1. JSON Schema: schemas/nbg.handoff.v1.schema.json, via a built-in validator for
+1. JSON Schema: schemas/source-check.handoff.v1.schema.json, via a built-in validator for
    the subset the schema uses (types, const, enum, pattern, required,
    additionalProperties:false, minimum, minLength, date-time with timezone).
    If the optional `jsonschema` package is installed it is run as well.
@@ -17,7 +17,7 @@ What it checks, in order (first failure wins, nothing is staged downstream):
 What the signature protects against: edits by anyone who does not hold the
 key (a web page, a copied file, another agent without the key). It does NOT
 protect against someone who holds the key file. Keep the key out of git
-(.nbg/ is gitignored) and out of any agent's context that reads web content.
+(.source-check/ is gitignored) and out of any agent's context that reads web content.
 
 CLI: one line of JSON on stdout. Exit 0 = valid, 2 = rejected, 1 = usage error.
 """
@@ -35,8 +35,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SCHEMA_PATH = REPO_ROOT / "schemas" / "nbg.handoff.v1.schema.json"
-DEFAULT_KEY_FILE = REPO_ROOT / ".nbg" / "hmac.key"
+SCHEMA_PATH = REPO_ROOT / "schemas" / "source-check.handoff.v1.schema.json"
+DEFAULT_KEY_FILE = REPO_ROOT / ".source-check" / "hmac.key"
 SIG_ALG = "HMAC-SHA256"
 CLOCK_SKEW_SECONDS = 300
 
@@ -131,14 +131,14 @@ def canonical_payload(data: dict) -> bytes:
 
 
 def load_key(key_file: str | os.PathLike | None = None) -> bytes:
-    env = os.environ.get("NBG_HMAC_KEY", "")
+    env = os.environ.get("SOURCE_CHECK_HMAC_KEY", "")
     if env:
         return env.encode("utf-8")
     p = Path(key_file) if key_file else DEFAULT_KEY_FILE
     try:
         key = p.read_bytes().strip()
     except FileNotFoundError:
-        raise ContractError("NO_KEY", f"signing key not found at {p} (run scripts/make_sample_contract.py or set NBG_HMAC_KEY)") from None
+        raise ContractError("NO_KEY", f"signing key not found at {p} (run scripts/make_sample_contract.py or set SOURCE_CHECK_HMAC_KEY)") from None
     if len(key) < 32:
         raise ContractError("NO_KEY", "signing key must be at least 32 bytes")
     return key
@@ -217,10 +217,10 @@ def _parse_now(raw: str) -> datetime:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Validate a signed nbg.handoff/1 contract.")
+    ap = argparse.ArgumentParser(description="Validate a signed source-check.handoff/1 contract.")
     ap.add_argument("contract", help="path to contract JSON")
     ap.add_argument("--agent-tools", default="read", help="comma list of tools this agent really has (default: read)")
-    ap.add_argument("--key-file", default=None, help=f"HMAC key file (default {DEFAULT_KEY_FILE.relative_to(REPO_ROOT)}, or env NBG_HMAC_KEY)")
+    ap.add_argument("--key-file", default=None, help=f"HMAC key file (default {DEFAULT_KEY_FILE.relative_to(REPO_ROOT)}, or env SOURCE_CHECK_HMAC_KEY)")
     ap.add_argument("--now", default=None, help="evaluate as of this timezone-aware ISO time (tests/demos)")
     args = ap.parse_args(argv)
     try:

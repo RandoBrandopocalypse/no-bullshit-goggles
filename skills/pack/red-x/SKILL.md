@@ -2,7 +2,7 @@
 name: red-x
 description: "The Red X method for finding the one dominant cause of any mistake, failure, or bad result, fixing it, and running a blameless postmortem. Use for /red-x, 'debug this', 'why did this go wrong', or any mistake that needs a real cause and not a patch."
 ---
-Requires: nothing platform-specific. Shared rules: [`../../SPEC.md`](../../SPEC.md).
+Requires: nothing platform-specific. Shared rules: [`../../../SPEC.md`](../../../SPEC.md).
 
 # Red X
 

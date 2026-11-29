@@ -1,4 +1,4 @@
-"""F03, F06, F32 (NBG part): signed, schema-validated, expiring contracts.
+"""F03, F06, F32 (source-check part): signed, schema-validated, expiring contracts.
 Test plan section B: every mutation except the baseline must be REJECTED."""
 import copy
 import json

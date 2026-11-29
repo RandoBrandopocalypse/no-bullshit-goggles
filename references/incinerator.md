@@ -7,7 +7,7 @@ ledger on the owner's own machine. It is strictly a private local audit log.
 
 ## Private by default
 
-- The ledger and snapshots live in `.nbg/private/` (gitignored); `incinerator.visibility` is `private`, the only supported value.
+- The ledger and snapshots live in `.source-check/private/` (gitignored); `incinerator.visibility` is `private`, the only supported value.
 - Burn Cards are **private notes for the owner**. A human must review every one. The agent never posts, never files, never reports, and never contacts a third party (`auto_post: false`, `auto_file: false`). The only destination is local (`references/destinations.md`).
 - Local snapshots are self-attested evidence. Say so wherever they are cited.
 - This is not legal advice, and the tool produces nothing meant for an outside party.

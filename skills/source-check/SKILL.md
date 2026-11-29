@@ -1,20 +1,20 @@
 ---
-name: no-bullshit-goggles
+name: source-check
 description: "Adversarial epistemic firewall and provenance-gated verification protocol. Locks user intent into immutable slots, filters sources by incentive and primary artifacts, prevents multi-hop drift, emits typed execution contracts, and routes verified falsehoods to an append-only ledger. Explicit invocation only."
 disable-model-invocation: true
 ---
 <!-- `disable-model-invocation` is a non-standard key some agent harnesses use to mean "explicit invocation only"; other loaders ignore it. -->
 
-Requires: an agent that can fetch web pages and run Python 3.10+. Safety model: [`SAFETY.md`](SAFETY.md). Tiers: [`SPEC.md`](SPEC.md).
+Requires: an agent that can fetch web pages and run Python 3.10+. Safety model: [`SAFETY.md`](../../SAFETY.md). Tiers: [`SPEC.md`](../../SPEC.md). Run every command below from the source-check repo root; `references/`, `scripts/` and `schemas/` paths are relative to it.
 
-# No Bullshit Goggles (v1.1)
+# Source Check (v1.1)
 
-Put these on when a vendor, newsletter, subreddit, tool, workflow, or prior
+Use this when a vendor, newsletter, subreddit, tool, workflow, or prior
 assumption is about to hand you a way to make money, save money, or automate
 decisions—and you need to verify mechanism, cost, and seat safety before
 committing capital or attention.
 
-The goggles do not make you a schemer. They ensure you are never the exit
+Source Check does not make you a schemer. It makes sure you are never the exit
 liquidity.
 
 ## Core Stance
@@ -61,10 +61,10 @@ slots:
 Any scope expansion requires emitting a diff and halting for the owner's approval.
 
 ### G1 — SURFACE MAP & DETERMINISTIC LINT
-Run `python3 scripts/goggles_lint.py lint --url <URL> [--entity-domain <domain>] [--outbound-file links.txt]` on each candidate source *before* reading prose:
+Run `python3 scripts/source_lint.py lint --url <URL> [--entity-domain <domain>] [--outbound-file links.txt]` on each candidate source *before* reading prose:
 - Classify tier spread (`S0`, `S1`, `S2`–`S5` per
   `references/source-tiers.md`).
-- Deduplicate syndicated reprints with shingle Jaccard similarity (`python3 scripts/goggles_lint.py similarity --a-file A --b-file B`; the `chorus` count).
+- Deduplicate syndicated reprints with shingle Jaccard similarity (`python3 scripts/source_lint.py similarity --a-file A --b-file B`; the `chorus` count).
 - Flag `LOW-EVIDENCE` in line 1 of the report if fewer than 3 independent
   `S0/S2/S3` sources exist.
 
@@ -79,7 +79,7 @@ For every candidate source (and every traversal hop):
 Decompose each surviving claim into **Mechanism** (causal chain), **Support**
 (primary citations), and **Story** (marketing framing). Discard Story.
 - **DOM Quote Gate:** Every verbatim quote must pass the page-text check
-  (`goggles_lint.py lint --url <URL> --html-file page.html --quote "<quote>"`; tags stripped, entities and
+  (`source_lint.py lint --url <URL> --html-file page.html --quote "<quote>"`; tags stripped, entities and
   Unicode quotes normalized). `false` or `unknown` = the quote is barred from the report.
 - **Falsifier Gate:** State the exact observation that would disprove the
   claim in one sentence. No falsifier -> cap at `STORY`.
@@ -116,7 +116,7 @@ Assign final grade per `references/grading.md`:
 
 1. **If `REAL`, `REAL_TAXED`, or `CONDITIONAL` (and execution is requested):**
    Emit a JSON contract conforming to
-   `schemas/nbg.handoff.v1.schema.json`, signed and checked with
+   `schemas/source-check.handoff.v1.schema.json`, signed and checked with
    `scripts/contract_validate.py` (see `scripts/make_sample_contract.py` for the shape). Never populate unknown live-state
    fields; emit `null` with `must_revalidate: true` so downstream execution
    triggers a typed `GAP` request.

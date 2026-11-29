@@ -5,7 +5,7 @@ description: >-
   a website, app, or tool: an error, timeout, blank page, or partial load means
   the info was never seen, so it is UNKNOWN, not verified.
 ---
-Requires: nothing platform-specific. Shared rules: [`../../SPEC.md`](../../SPEC.md).
+Requires: nothing platform-specific. Shared rules: [`../../../SPEC.md`](../../../SPEC.md).
 # No page, no proof
 
 The mistake this prevents: a page errors out (site error, timeout, blank screen, login wall, partial load) and the bot still reports the thing as checked or verified. If you never saw the info, you verified nothing.
