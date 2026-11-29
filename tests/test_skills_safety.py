@@ -50,9 +50,20 @@ class SkillSafetyTests(unittest.TestCase):
         inc = text(REPO / "references/incinerator.md")
         self.assertIn("## Private by default", inc)
         self.assertRegex(inc, r"(?i)human must review")
-        kiln = text(REPO / "references/kiln-packet.md")
-        self.assertRegex(kiln, r"(?i)draft only")
-        self.assertNotIn("Retail market participant who accessed public solicitation", kiln)
+        self.assertRegex(inc, r"(?i)strictly a private local audit log")
+
+    def test_incinerator_is_local_only(self):
+        """The Incinerator is a private local audit log, never an outside-filing tool."""
+        self.assertFalse((REPO / "references/kiln-packet.md").exists())
+        dest = text(REPO / "references/destinations.md")
+        self.assertIn("# Destinations: local only", dest)
+        self.assertNotRegex(dest, r"https?://|\.gov\b|\.org\b", "destinations.md must list no outside portals")
+        banned = re.compile(r"(?i)kiln|sec\.gov/tcr|tips\.sec\.gov|\bcomplaint|reportfraud|ic3\.gov|naag\.org|reportaproblem")
+        for p in list(REPO.rglob("*.md")) + list(REPO.rglob("*.yaml")) + list(REPO.rglob("*.py")):
+            if ".git" in p.parts or p.name == "test_skills_safety.py":
+                continue
+            with self.subTest(str(p.relative_to(REPO))):
+                self.assertNotRegex(text(p), banned)
 
     def test_F07_docs_do_not_claim_missing_features(self):
         for p in (REPO / "README.md", REPO / "SKILL.md"):

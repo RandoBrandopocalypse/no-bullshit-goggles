@@ -122,7 +122,7 @@ Assign final grade per `references/grading.md`:
    triggers a typed `GAP` request.
 2. **If `SUCKER`, `STORY`, or `CONTRADICTED_BY_PRIMARY` (and `incinerator.mode != off`):**
    Append the event with `python3 scripts/ledger_append.py append --json '<event>'` per
-   `references/incinerator.md`. The ledger is private; cards and packets are drafts a human reviews.
+   `references/incinerator.md`. The ledger is a private local audit log; nothing is posted, filed or sent.
 
 ## Report Shape
 

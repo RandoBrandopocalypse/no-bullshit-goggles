@@ -1,8 +1,16 @@
 # Intellectual & Engineering Lineage
 
+## Inspiration
+
+No Bullshit Goggles was inspired by Andrej Karpathy's emphasis on clarity and
+Lauren Tan's pstack verification-first loop. Neither has reviewed, endorsed, or
+contributed to this project, and no affiliation with either is claimed. Any
+mistakes here are ours.
+
+## Ideas each gate borrows
+
 - **G0 Pre-Registration & Pre-Mortem:** Karl Popper (falsifiability); Philip
-  Tetlock (base rates and calibration); Gary Klein (pre-mortem analysis);
-  Lauren Tan (pstack's in-your-own-words and sharpen commands).
+  Tetlock (base rates and calibration); Gary Klein (pre-mortem analysis).
 - **G1 Surface Mapping:** George Akerlof, *The Market for Lemons* (information
   asymmetry drives quality out of markets unless verified).
 - **G2 Incentive Audit:** Ross Anderson, *Security Engineering* ("follow the
@@ -15,11 +23,11 @@
 - **G6 Multi-Hop Drift Guard:** Simon Willison (the Lethal Trifecta: untrusted
   data + private access + external action); instruction/data separation as a
   hard security boundary.
-- **Deterministic Pre-Processing & Evals:** Lauren Tan's correction hierarchy
-  (*prefer the mechanism over the prose*—rules enforced by deterministic code
-  and evals outlast rules enforced by prompt memory).
+- **Deterministic Pre-Processing & Evals:** the verification-first loop above
+  (check the work against the real source before you show it), applied as
+  deterministic code and evals rather than prompt memory.
 
-*Attribution Discipline:* Community-maintained skill repositories inspired by
-researchers (such as community derivatives of Andrej Karpathy's posts) are
-cited as derived artifacts rather than primary-authored works—applying the
-`Authority Borrow` rule to the skill's own lineage.
+*Attribution Discipline:* community-maintained skill repositories that are
+inspired by well-known researchers are cited as derived artifacts rather than
+primary-authored works, applying the `Authority Borrow` rule to this skill's
+own lineage.

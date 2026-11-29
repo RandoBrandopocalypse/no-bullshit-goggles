@@ -1,16 +1,16 @@
-# The Incinerator (Decoupled Accountability Side-Output)
+# The Incinerator (Private Local Audit Log)
 
 Everything that fails a gate (`SUCKER`, `STORY`, `CONTRADICTED_BY_PRIMARY`) enters **The Flue**
 instead of vanishing into silent discard. The Incinerator never runs gates; it
 consumes gate failures and converts them into an immutable, evidence-backed
-ledger and optional reporting artifacts.
+ledger on the owner's own machine. It is strictly a private local audit log.
 
 ## Private by default
 
-- The ledger and snapshots live in `.nbg/private/` (gitignored); `incinerator.visibility` defaults to `private`.
-- Burn Cards and Kiln Packets are **drafts for a human**. A human must review every one. The agent never auto-posts, never auto-files, and never contacts a third party (`auto_post: false`, `auto_file: false`).
+- The ledger and snapshots live in `.nbg/private/` (gitignored); `incinerator.visibility` is `private`, the only supported value.
+- Burn Cards are **private notes for the owner**. A human must review every one. The agent never posts, never files, never reports, and never contacts a third party (`auto_post: false`, `auto_file: false`). The only destination is local (`references/destinations.md`).
 - Local snapshots are self-attested evidence. Say so wherever they are cited.
-- This is not legal advice. Before anything about a named third party leaves your machine, get your own legal review.
+- This is not legal advice, and the tool produces nothing meant for an outside party.
 
 ## Core Rules
 
@@ -35,10 +35,11 @@ ledger and optional reporting artifacts.
 - **B2 BURN** — Specific, checkable false claim or materially hidden cost.
   Drafts a **Burn Card** (`<= 280` chars).
 - **B3 FURNACE** — Participant is the revenue (fake rankings, fabricated track
-  records, recruit economics). Drafts Burn Card + affiliate/host notice.
+  records, recruit economics). Drafts a private Burn Card for the owner.
 - **B4 MELTDOWN** — Capital at immediate risk, unregistered securities/advice,
-  or deceptive financial solicitation. Drafts a **Kiln Packet** (`references/kiln-packet.md`)
-  routed to one primary regulator (`references/destinations.md`).
+  or deceptive financial solicitation. Logs the row with its evidence and puts a
+  one-line **do not act** warning at the top of the owner's report. Nothing is
+  sent anywhere.
 
 ## Evidence Standard (Required for `B1+`)
 

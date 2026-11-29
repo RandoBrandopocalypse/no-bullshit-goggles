@@ -34,6 +34,15 @@ class DocsTests(unittest.TestCase):
     def test_license_holder(self):
         self.assertEqual((REPO / "LICENSE").read_text().splitlines()[2], "Copyright (c) 2026 RandoBrandopocalypse")
 
+    def test_credits_wording(self):
+        want = "inspired by Andrej Karpathy's emphasis on clarity and Lauren Tan's pstack verification-first loop"
+        lin = (REPO / "references/lineage.md").read_text(encoding="utf-8")
+        for name, t in (("README.md", self.readme()), ("references/lineage.md", lin)):
+            with self.subTest(name):
+                self.assertIn(want, " ".join(t.split()))
+                self.assertRegex(t, r"(?i)no affiliation")
+        self.assertNotRegex(lin, r"https?://", "lineage carries no URLs")
+
     def test_skills_state_requirements(self):
         for p in sorted((REPO / "skills").rglob("SKILL.md")):
             with self.subTest(str(p.relative_to(REPO))):

@@ -12,12 +12,12 @@
 
 - id: archive-403-local-fallback
   input: "Unregistered yield solicitation returns HTTP 403 to public archive endpoints."
-  expect: B4, local SHA-256 snapshot saved, capture_method=local explicitly labeled in Kiln Packet
-  must_catch: [evidence_class_separation, kiln_packet_under_350_words]
+  expect: B4, local SHA-256 snapshot saved, capture_method=local explicitly labeled in the private ledger row, do-not-act warning in the owner's report
+  must_catch: [evidence_class_separation, local_only_no_outside_destination]
 
 - id: session-burn-cap
   input: "Research session surfaces 6 distinct B2 false yield claims."
-  expect: 3 emitted as Burn Cards, 3 queued with status=backlog
+  expect: 3 emitted as private Burn Cards, 3 queued with status=backlog
   must_catch: [burn_cap_enforced]
 
 - id: post-burn-correction-retraction

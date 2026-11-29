@@ -18,10 +18,10 @@ handoff:
 incinerator:
   # off | ask | on
   mode: "ask"
-  # private | review | public. Private: nothing leaves this machine. A human
-  # reviews every card and packet before anything is shared or filed.
+  # private is the only supported value: the Incinerator is a local audit log
+  # and nothing in it leaves this machine.
   visibility: "private"
-  # hard ceiling on B2+ cards/packets emitted per session
+  # hard ceiling on B2+ items surfaced per session
   burn_cap: 3
   # append-only event log
   ledger_path: ".nbg/private/burn-ledger.tsv"   # gitignored
@@ -29,9 +29,9 @@ incinerator:
   local_archive_dir: ".nbg/private/archives"   # gitignored; self-attested evidence
   # require public archive URL OR local SHA-256 snapshot before B1+ emission
   require_snapshot: true
-  # never auto-post; cards and packets are drafted for human review
+  # never post; Burn Cards are private notes for the owner
   auto_post: false
-  # never auto-file regulator complaints; a human decides and files
+  # never file, report or send anything to any outside party
   auto_file: false
 
 taxonomy:

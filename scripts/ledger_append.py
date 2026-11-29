@@ -2,8 +2,8 @@
 """Append-only event ledger for The Incinerator (standard library only).
 
 The ledger is PRIVATE by default (.nbg/private/burn-ledger.tsv, gitignored; see
-goggles.config.yaml). Nothing here posts or files anything: a human reviews
-every card and packet.
+goggles.config.yaml). It is strictly a private local audit log: nothing here
+posts, files or sends anything to anyone.
 
   python3 scripts/ledger_append.py append --json '{"id":"BURN-1","event":"BURN","grade":"B1","chorus_delta":1}'
   python3 scripts/ledger_append.py append --validate --json-file row.json   # validate the whole ledger first

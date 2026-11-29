@@ -12,7 +12,7 @@
 ```bash
 git clone <this repo> && cd no-bullshit-goggles
 python3 scripts/goggles_lint.py self-test                        # helper self-test
-python3 scripts/goggles_lint.py lint --url https://wfinra.org/x   # look-alike regulator domain -> tier "unknown"
+python3 scripts/goggles_lint.py lint --url https://wfinra.org/x   # look-alike official domain -> tier "unknown"
 python3 scripts/make_sample_contract.py --ttl 7d                 # fresh signed sample contract (+ local key in .nbg/, gitignored)
 python3 scripts/contract_validate.py contracts/sample.handoff.json --agent-tools read,compute
 python3 scripts/ledger_append.py --validate                      # private Incinerator ledger (.nbg/private/)
@@ -39,7 +39,7 @@ The sample contract is generated fresh each time, so the quickstart works on any
 - It does not execute, pay, post or file anything. Contracts stop at *stage*; `requires_human_ack` is always true when staging is allowed. Execution belongs to a separate gate (see the sibling `action-gate` repo).
 - The HMAC signature protects against edits by anyone without the key. It does not protect against someone who has your key file.
 - No MinHash, no archive-service capture, and no scored eval runner yet: `evals/` holds written rubrics for manual or model-graded runs.
-- The Incinerator never publishes. Its ledger and snapshots are private by default and every card or packet is a draft for a human.
+- The Incinerator never publishes, files or reports anything. It is strictly a private local audit log: the ledger, snapshots and Burn Cards stay on your machine.
 
 ## Repository layout
 
@@ -52,7 +52,7 @@ goggles.config.yaml      read by the scripts (ledger path, visibility, caps)
 schemas/                 nbg.handoff/1 JSON Schema (signed contract)
 contracts/               sample contract template (no dates; generate with make_sample_contract.py)
 scripts/                 helpers listed above
-references/              grading, source tiers, Incinerator rules, templates
+references/              grading, source tiers, Incinerator rules (local-only log)
 skills/                  ten companion skills (copy each subfolder)
 evals/                   written eval cases (no runner yet)
 tests/                   regression tests for every fixed finding
@@ -65,5 +65,7 @@ tests/                   regression tests for every fixed finding
 2. **Write-protected intent (G0):** the question is locked before browsing; changing it needs the owner's approval.
 3. **Signed, expiring hand-offs:** a verified rule leaves as a signed `nbg.handoff/1` contract; null fields force a `GAP` request downstream.
 4. **Claims, never brands:** rejected items target a verbatim, checkable sentence backed by an S0/S2 contradiction, never a name-calling verdict.
+
+Credits: inspired by Andrej Karpathy's emphasis on clarity and Lauren Tan's pstack verification-first loop; no affiliation is claimed (see [references/lineage.md](references/lineage.md)).
 
 License: MIT (see LICENSE). Changes: [CHANGELOG.md](CHANGELOG.md). Security reports: [SECURITY.md](SECURITY.md).

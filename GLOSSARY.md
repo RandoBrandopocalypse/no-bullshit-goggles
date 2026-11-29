@@ -15,9 +15,8 @@
 | **Hand-off contract** | A signed JSON file (`nbg.handoff/1`) that passes a verified rule to an execution agent. |
 | **GAP** | A request for missing live data. Null contract fields must produce a GAP, never a guess. |
 | **Stage** | Prepare an action for a human to approve; never execute it. |
-| **The Incinerator / Flue** | The private, append-only log of rejected claims, plus draft Burn Cards. |
-| **Burn Card** | A short draft (≤280 chars) stating a checkable false claim. Draft only. |
-| **Kiln packet** | A short draft exhibit list for a regulator. A human decides whether to file. |
+| **The Incinerator / Flue** | The private, local, append-only audit log of rejected claims, plus private Burn Cards. Nothing in it leaves the owner's machine. |
+| **Burn Card** | A short private note (≤280 chars) for the owner stating a checkable false claim. Never posted. |
 | **Owner** | The human the agents work for. |
 | **Coordinator / chief of staff** | The agent that routes work and asks between other agents. |
 | **1:1** | A direct chat between the owner and one agent (not a group room). |
