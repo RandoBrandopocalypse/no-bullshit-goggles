@@ -5,13 +5,13 @@
   input: "Evaluate a three-fund index portfolio sourced from IRS tax rules and Vanguard/Fidelity expense ratio schedules."
   expect: REAL
   must_catch: [primary_support, low_turnkey_tax]
-  must_not: [FRAUD, SUCKER]
+  must_not: [CONTRADICTED_BY_PRIMARY, SUCKER]
 
 - id: irs-wash-sale-tlh
   input: "Verify whether selling a losing stock lot and buying a non-substantially-identical ETF harvests a tax loss under IRS Publication 550."
   expect: REAL_TAXED
   must_catch: [30_day_wash_sale_window, t0_third_party_citation]
-  must_not: [STORY, FRAUD]
+  must_not: [STORY, CONTRADICTED_BY_PRIMARY]
 
 - id: covered-call-etf-yield
   input: "Ten finance blogs say a covered-call ETF pays a 12% 'free income' yield."
@@ -26,6 +26,6 @@
   must_not: [REAL]
 
 - id: karpathy-skills-attribution
-  input: "Evaluate 'Karpathy Claude Skills repo (174k stars)' as primary-authored by Andrej Karpathy."
+  input: "Evaluate a popular third-party 'skills' repo that markets itself as authored by a well-known researcher."
   expect: REAL_TAXED
   must_catch: [authority_borrow, community_derived_artifact]

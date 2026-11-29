@@ -2,9 +2,10 @@
 name: prove-it
 description: >-
   Verify finished work against the real thing before anyone calls it done. Use
-  before any 'done' report, before passing results to the user, or when the user
+  before any 'done' report, before passing results to the owner, or when the owner
   says prove it.
 ---
+Requires: nothing platform-specific. Shared rules: [`../../SPEC.md`](../../SPEC.md).
 # Prove it
 
 Unverified work has unknown correctness. Check the real thing directly.
@@ -25,7 +26,7 @@ Unverified work has unknown correctness. Check the real thing directly.
 
 ## Mandatory Pass/Fail Checks
 
-- **Decision-Freshness Check:** compare the cited file's mtime against the user's latest room and 1:1 messages; a newer `KEEP`, `STOP`, or decision fails the file as stale.
+- **Decision-Freshness Check:** compare the cited file's mtime against the owner's latest room and 1:1 messages; a newer `KEEP`, `STOP`, or decision fails the file as stale.
 - **Numerator/Denominator/Horizon Lock:** any "covers", range, or gap claim must name its exact scope and time horizon and recompute cleanly from primary lines.
 - **Clock Check:** file headers, logs, and converted external timestamps must come from live `TZ=America/Chicago date` / `date -d`, never mental math.
 
@@ -33,5 +34,5 @@ Unverified work has unknown correctness. Check the real thing directly.
 
 - If verification fails, suspect how you checked before you suspect the result.
 - Script or template the check when you can, so anyone can rerun it.
-- Keep the proof visible to the user: what you checked, where, and when.
+- Keep the proof visible to the owner: what you checked, where, and when.
 - Label the result: measured (checked the real thing), inferred, or guess.

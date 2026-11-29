@@ -1,0 +1,34 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.10", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: RandoBrandopocalypse/org-alignment
+          path: _siblings/org-alignment
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Helper self-test
+        run: python scripts/goggles_lint.py self-test
+      - name: Quickstart works today (fresh signed sample)
+        shell: bash
+        run: |
+          export NBG_HMAC_KEY="ci-only-key-$(python -c 'import secrets;print(secrets.token_hex(16))')"
+          python scripts/make_sample_contract.py --ttl 7d
+          python scripts/contract_validate.py contracts/sample.handoff.json --agent-tools read,compute
+          python scripts/ledger_append.py --validate
+      - name: Regression tests (stdlib only, no network)
+        env:
+          SIBLINGS_DIR: _siblings
+        run: python -m unittest discover -s tests -v

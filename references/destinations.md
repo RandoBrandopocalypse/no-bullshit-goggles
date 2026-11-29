@@ -7,7 +7,7 @@ used only if the primary portal rejects jurisdiction.
 |---|---|---|---|
 | Deceptive marketing / consumer fraud | Federal Trade Commission (FTC) | `https://reportfraud.ftc.gov` | Verbatim claim, URL, date, financial harm |
 | Bank, credit, card, or consumer loan | Consumer Financial Protection Bureau (CFPB) | `https://www.consumerfinance.gov/complaint/` | Entity, product, factual discrepancy (tracks company response) |
-| Securities, unregistered advice, yield claims | U.S. Securities and Exchange Commission (SEC) | `https://www.sec.gov/tcr` (`tips.sec.gov`) | Solicitation quote, entity, T0/T1 contradiction |
+| Securities, unregistered advice, yield claims | U.S. Securities and Exchange Commission (SEC) | `https://www.sec.gov/tcr` (`tips.sec.gov`) | Solicitation quote, entity, S0/S2 contradiction |
 | Broker-dealer or registered advisor conduct | Financial Industry Regulatory Authority (FINRA) | `https://www.finra.org/investors/need-help/file-a-complaint` | Firm/rep name, specific act, timestamps |
 | Commodities, futures, or forex fraud | Commodity Futures Trading Commission (CFTC) | `https://www.cftc.gov/complaint` | Solicitation claim, entity, payment trail |
 | In-state business / local consumer harm | State Attorney General | State AG Consumer Protection Division (`naag.org/find-my-ag/`) | Local nexus, solicitation, transaction/offer |

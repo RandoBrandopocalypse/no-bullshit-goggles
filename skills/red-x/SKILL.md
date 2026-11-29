@@ -1,7 +1,8 @@
 ---
 name: red-x
-description: "the user's Red X method for finding the one dominant cause of any mistake, failure, or bad result, fixing it, and running a blameless postmortem. Use for /red-x, 'debug this', 'why did this go wrong', or any mistake that needs a real cause and not a patch."
+description: "The Red X method for finding the one dominant cause of any mistake, failure, or bad result, fixing it, and running a blameless postmortem. Use for /red-x, 'debug this', 'why did this go wrong', or any mistake that needs a real cause and not a patch."
 ---
+Requires: nothing platform-specific. Shared rules: [`../../SPEC.md`](../../SPEC.md).
 
 # Red X
 
@@ -46,12 +47,12 @@ description: "the user's Red X method for finding the one dominant cause of any 
 - Ask why five times behind the Red X. Why did the system allow it? Why didn't we catch it sooner?
 - Every action gets a tag (**Prevent**, **Detect**, or **Mitigate**), an owner bot, a due date, and a way to prove it's done.
 - Prevent actions go through the **correct** skill so they land as structure, not words.
-- Reversible actions: go. Irreversible actions: ask the user first.
+- Reversible actions: go. Irreversible actions: ask the owner first.
 - Review the write-up from more than one angle with **interrogate** before closing it.
 
 ## 6. Spread the lesson
 
 - Where else in the team does the same pattern live? Apply the fix there too.
-- Fold what was learned back into the skills with **reflect**, with the user's approval.
+- Fold what was learned back into the skills with **reflect**, with the owner's approval.
 
 **Reply:** lead with the Red X and the next action, then the evidence that confirms it, then the action list.

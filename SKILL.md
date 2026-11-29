@@ -3,8 +3,11 @@ name: no-bullshit-goggles
 description: "Adversarial epistemic firewall and provenance-gated verification protocol. Locks user intent into immutable slots, filters sources by incentive and primary artifacts, prevents multi-hop drift, emits typed execution contracts, and routes verified falsehoods to an append-only ledger. Explicit invocation only."
 disable-model-invocation: true
 ---
+<!-- `disable-model-invocation` is a non-standard key some agent harnesses use to mean "explicit invocation only"; other loaders ignore it. -->
 
-# No Bullshit Goggles (v1.0)
+Requires: an agent that can fetch web pages and run Python 3.10+. Safety model: [`SAFETY.md`](SAFETY.md). Tiers: [`SPEC.md`](SPEC.md).
+
+# No Bullshit Goggles (v1.1)
 
 Put these on when a vendor, newsletter, subreddit, tool, workflow, or prior
 assumption is about to hand you a way to make money, save money, or automate
@@ -55,15 +58,15 @@ slots:
 - `decision_or_die`: concrete decision this research unlocks
 
 **Write Barrier:** `G0` is immutable during traversal. The agent cannot edit `G0`.
-Any scope expansion requires emitting a diff and halting for user approval.
+Any scope expansion requires emitting a diff and halting for the owner's approval.
 
 ### G1 — SURFACE MAP & DETERMINISTIC LINT
-Run `scripts/goggles_lint.py` on candidate sources *before* reading prose:
-- Classify tier spread (`T0-third-party`, `T0-self`, `T1`–`T5` per
+Run `python3 scripts/goggles_lint.py lint --url <URL> [--entity-domain <domain>] [--outbound-file links.txt]` on each candidate source *before* reading prose:
+- Classify tier spread (`S0`, `S1`, `S2`–`S5` per
   `references/source-tiers.md`).
-- Deduplicate syndicated reprints via MinHash (`chorus` count).
+- Deduplicate syndicated reprints with shingle Jaccard similarity (`python3 scripts/goggles_lint.py similarity --a-file A --b-file B`; the `chorus` count).
 - Flag `LOW-EVIDENCE` in line 1 of the report if fewer than 3 independent
-  `T0/T1/T2` sources exist.
+  `S0/S2/S3` sources exist.
 
 ### G2 — INCENTIVE & HOP-LEVEL BENEFICIARY AUDIT
 For every candidate source (and every traversal hop):
@@ -75,9 +78,9 @@ For every candidate source (and every traversal hop):
 ### G3 — MECHANISM & FALSIFIER
 Decompose each surviving claim into **Mechanism** (causal chain), **Support**
 (primary citations), and **Story** (marketing framing). Discard Story.
-- **DOM Quote Gate:** Every verbatim quote must pass normalized substring
-  verification (`verify_quote_in_dom`) against raw fetched text. Unverified
-  quotes are barred from the report.
+- **DOM Quote Gate:** Every verbatim quote must pass the page-text check
+  (`goggles_lint.py lint --url <URL> --html-file page.html --quote "<quote>"`; tags stripped, entities and
+  Unicode quotes normalized). `false` or `unknown` = the quote is barred from the report.
 - **Falsifier Gate:** State the exact observation that would disprove the
   claim in one sentence. No falsifier -> cap at `STORY`.
 
@@ -93,14 +96,14 @@ line.
    operational failure modes.
 3. **The Sucker Test:** Every trade or scheme leaves someone absorbing tail
    risk or holding the bag when liquidity dries up. Name that party. If it is
-   the person in the user's seat, assign `SUCKER` regardless of how sound the
+   the person in the owner's seat, assign `SUCKER` regardless of how sound the
    mechanism is.
 
 ### G6 — MULTI-HOP DRIFT & TWO-LANE GUARD
 - **Two Lanes:**
   - `contract` lane: must directly advance a `G0` slot.
   - `prospect` lane: explicitly sandboxed for exploratory tangents (capped at
-    `max_prospect_lane_hops`). Cannot feed `G7` unless promoted via a user-approved
+    `max_prospect_lane_hops`). Cannot feed `G7` unless promoted via a owner-approved
     `G0` amendment.
 - **Typed Hop Edges:** Every hop must emit `[SUPPORTS | EXTENDS | TANGENT | REPLACES]`
   and pass the **Return-Path Test** (shortest path back to `G0`).
@@ -109,16 +112,17 @@ line.
 
 ### G7 — VERDICT, HANDOFF CONTRACT & FLUE ROUTING
 Assign final grade per `references/grading.md`:
-`REAL` · `REAL_TAXED` · `CONDITIONAL` · `SUCKER` · `STORY` · `FRAUD`
+`REAL` · `REAL_TAXED` · `CONDITIONAL` · `SUCKER` · `STORY` · `CONTRADICTED_BY_PRIMARY`
 
 1. **If `REAL`, `REAL_TAXED`, or `CONDITIONAL` (and execution is requested):**
-   Emit a validated JSON contract conforming to
-   `schemas/nbg.handoff.v1.schema.json`. Never populate unknown live-state
+   Emit a JSON contract conforming to
+   `schemas/nbg.handoff.v1.schema.json`, signed and checked with
+   `scripts/contract_validate.py` (see `scripts/make_sample_contract.py` for the shape). Never populate unknown live-state
    fields; emit `null` with `must_revalidate: true` so downstream execution
    triggers a typed `GAP` request.
-2. **If `SUCKER`, `STORY`, or `FRAUD` (and `incinerator.mode != off`):**
-   Route discard payload to `scripts/ledger_append.py` per
-   `references/incinerator.md`.
+2. **If `SUCKER`, `STORY`, or `CONTRADICTED_BY_PRIMARY` (and `incinerator.mode != off`):**
+   Append the event with `python3 scripts/ledger_append.py append --json '<event>'` per
+   `references/incinerator.md`. The ledger is private; cards and packets are drafts a human reviews.
 
 ## Report Shape
 

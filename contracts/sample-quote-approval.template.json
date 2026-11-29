@@ -1,0 +1,52 @@
+{
+  "contract": "nbg.handoff/1",
+  "grade": "CONDITIONAL",
+  "rule": {
+    "id": "everyday.quote_approval",
+    "parameters": {
+      "quote_id": null,
+      "vendor_name": null,
+      "quote_total": null,
+      "currency": "USD",
+      "license_check_required": true,
+      "min_competing_quotes": 2
+    },
+    "preconditions": [
+      "every null parameter is bound from the real quote document before staging",
+      "vendor license or registration is confirmed on the issuing authority's own site this session",
+      "at least min_competing_quotes comparable quotes are on file",
+      "quote_total does not exceed permissions.max_notional"
+    ],
+    "halt_on": [
+      "any required parameter is still null at bind time",
+      "license status could not be confirmed on a primary source",
+      "the quote document and the bound parameters disagree",
+      "contract expires_at is in the past"
+    ]
+  },
+  "assumptions": {
+    "confirmed": [
+      {
+        "claim": "A licensed vendor can be checked on the issuing authority's public lookup page.",
+        "source_id": "SAMPLE-LICENSE-LOOKUP",
+        "tier": "S0"
+      }
+    ],
+    "unconfirmed": [
+      {
+        "claim": "The specific vendor's current license status and insurance",
+        "must_revalidate": true
+      }
+    ]
+  },
+  "permissions": {
+    "capabilities": ["read", "compute", "stage"],
+    "max_notional": 2500,
+    "max_actions": 1,
+    "irreversible": true
+  },
+  "provenance": {
+    "source_ids": ["SAMPLE-LICENSE-LOOKUP"]
+  },
+  "advisory_rationale": "Reference sample only. It shows the shape of a signed, expiring hand-off for approving an everyday purchase quote. Execution stops at stage; a human approves."
+}

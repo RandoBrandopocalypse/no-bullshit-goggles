@@ -14,3 +14,8 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local signing key, generated sample contracts, private Incinerator data
+.nbg/
+contracts/sample.handoff.json
+*.pyc

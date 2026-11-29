@@ -1,9 +1,16 @@
 # The Incinerator (Decoupled Accountability Side-Output)
 
-Everything that fails a gate (`SUCKER`, `STORY`, `FRAUD`) enters **The Flue**
+Everything that fails a gate (`SUCKER`, `STORY`, `CONTRADICTED_BY_PRIMARY`) enters **The Flue**
 instead of vanishing into silent discard. The Incinerator never runs gates; it
 consumes gate failures and converts them into an immutable, evidence-backed
 ledger and optional reporting artifacts.
+
+## Private by default
+
+- The ledger and snapshots live in `.nbg/private/` (gitignored); `incinerator.visibility` defaults to `private`.
+- Burn Cards and Kiln Packets are **drafts for a human**. A human must review every one. The agent never auto-posts, never auto-files, and never contacts a third party (`auto_post: false`, `auto_file: false`).
+- Local snapshots are self-attested evidence. Say so wherever they are cited.
+- This is not legal advice. Before anything about a named third party leaves your machine, get your own legal review.
 
 ## Core Rules
 
@@ -11,7 +18,7 @@ ledger and optional reporting artifacts.
    sentence—never subjective insults ("X is a scam").
 2. **Never Slow the Verdict:** Runs post-`G7`. Default mode is `ask` (emits a
    single summary line at the bottom of the report).
-3. **Strict Append-Only Event Log:** `ledger/burn-ledger.tsv` accepts validated
+3. **Strict Append-Only Event Log:** the private ledger (`incinerator.ledger_path`) accepts validated
    events (`BURN`, `CHORUS_INC`, `STATUS_UPDATE`) via `scripts/ledger_append.py`.
    Rows are never edited in place.
 4. **Defamation & Retraction Hygiene:** Zero intent adjectives ("predatory,"
@@ -40,7 +47,7 @@ ledger and optional reporting artifacts.
    local SHA-256 HTML snapshot (`capture_method: local`) when blocked by 403/
    anti-bot headers. Evidence class must be explicitly labeled.
 3. UTC timestamp accessed.
-4. One-sentence contradiction pointing directly to a `T0-third-party` or `T1`
+4. One-sentence contradiction pointing directly to a `S0` or `S2`
    artifact.
 5. Right-of-reply check (whether a correction or disclosure exists at capture).
 
@@ -48,5 +55,5 @@ ledger and optional reporting artifacts.
 
 - Hard cap of `burn_cap: 3` items at `B2+` per session (excess queued as
   `backlog`).
-- `B0` is ledger-only and never surfaces in the user report.
-- Never burn a source merely for being `T4/T5` or boring; tier is not grade.
+- `B0` is ledger-only and never surfaces in the owner's report.
+- Never burn a source merely for being `S5` or boring; tier is not grade.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "nbg.handoff/1",
-  "title": "No Bullshit Goggles Execution Handoff Contract v1",
+  "title": "No Bullshit Goggles execution handoff contract v1 (signed)",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -21,7 +21,7 @@
     },
     "verification_id": {
       "type": "string",
-      "pattern": "^[0-9a-fA-F-]{36}$"
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
     },
     "verified_at": {
       "type": "string",
@@ -32,12 +32,21 @@
       "format": "date-time"
     },
     "grade": {
-      "enum": ["REAL", "REAL_TAXED", "CONDITIONAL"]
+      "enum": [
+        "REAL",
+        "REAL_TAXED",
+        "CONDITIONAL"
+      ]
     },
     "rule": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "parameters", "preconditions", "halt_on"],
+      "required": [
+        "id",
+        "parameters",
+        "preconditions",
+        "halt_on"
+      ],
       "properties": {
         "id": {
           "type": "string",
@@ -49,29 +58,51 @@
         },
         "preconditions": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "halt_on": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
     "assumptions": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["confirmed", "unconfirmed"],
+      "required": [
+        "confirmed",
+        "unconfirmed"
+      ],
       "properties": {
         "confirmed": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["claim", "source_id", "tier"],
+            "required": [
+              "claim",
+              "source_id",
+              "tier"
+            ],
             "properties": {
-              "claim": { "type": "string" },
-              "source_id": { "type": "string" },
-              "tier": { "enum": ["T0-third-party", "T0-self", "T1"] }
+              "claim": {
+                "type": "string"
+              },
+              "source_id": {
+                "type": "string"
+              },
+              "tier": {
+                "enum": [
+                  "S0",
+                  "S1",
+                  "S2"
+                ],
+                "description": "Source tier (see SPEC.md): S0 neutral primary, S1 self-interested primary, S2 primary-adjacent. Only S0-S2 may confirm a contract assumption (see SPEC.md)."
+              }
             }
           }
         },
@@ -80,10 +111,17 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["claim", "must_revalidate"],
+            "required": [
+              "claim",
+              "must_revalidate"
+            ],
             "properties": {
-              "claim": { "type": "string" },
-              "must_revalidate": { "const": true }
+              "claim": {
+                "type": "string"
+              },
+              "must_revalidate": {
+                "const": true
+              }
             }
           }
         }
@@ -92,11 +130,23 @@
     "permissions": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["capabilities", "max_notional", "max_actions", "irreversible"],
+      "required": [
+        "capabilities",
+        "max_notional",
+        "max_actions",
+        "irreversible"
+      ],
       "properties": {
         "capabilities": {
           "type": "array",
-          "items": { "enum": ["read", "compute", "stage"] }
+          "items": {
+            "enum": [
+              "read",
+              "compute",
+              "stage"
+            ]
+          },
+          "uniqueItems": true
         },
         "max_notional": {
           "type": "number",
@@ -114,15 +164,39 @@
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["bundle_sha256", "source_ids"],
+      "required": [
+        "source_ids",
+        "signature"
+      ],
       "properties": {
-        "bundle_sha256": {
-          "type": "string",
-          "pattern": "^[a-f0-9]{64}$"
-        },
         "source_ids": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
+        },
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "alg",
+            "key_id",
+            "value"
+          ],
+          "description": "HMAC-SHA256 over the whole contract except this field (canonical JSON, sorted keys).",
+          "properties": {
+            "alg": {
+              "const": "HMAC-SHA256"
+            },
+            "key_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
         }
       }
     },

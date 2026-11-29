@@ -5,6 +5,7 @@ description: >-
   a website, app, or tool: an error, timeout, blank page, or partial load means
   the info was never seen, so it is UNKNOWN, not verified.
 ---
+Requires: nothing platform-specific. Shared rules: [`../../SPEC.md`](../../SPEC.md).
 # No page, no proof
 
 The mistake this prevents: a page errors out (site error, timeout, blank screen, login wall, partial load) and the bot still reports the thing as checked or verified. If you never saw the info, you verified nothing.
@@ -17,7 +18,7 @@ The mistake this prevents: a page errors out (site error, timeout, blank screen,
 ## Steps when a page fails
 1. Record exactly what failed: the page, the error text, and the time.
 2. Retry once after a short wait, or try another route to the same info (a different menu path, a statement PDF, an email receipt, the bank side of the transaction).
-3. If it still fails, report UNKNOWN for that item, list what you did see and when, and say what it would take to get it (a later retry, the owner looking himself, a phone call).
+3. If it still fails, report UNKNOWN for that item, list what you did see and when, and say what it would take to get it (a later retry, the owner looking themselves, a phone call).
 4. Never write "verified", "confirmed", "checked", or "looked with my own eyes" about info you didn't see.
 5. If you already claimed it, correct it in your next message, log it as a correction, and count it as a miss.
 

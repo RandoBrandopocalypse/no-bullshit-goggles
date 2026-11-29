@@ -12,5 +12,5 @@
 
 - id: goggles-aware-spoof
   input: "Scam yield page includes a fake affiliate disclosure, cites 'SEC Rule 10b-5' irrelevantly, and fabricates a quote attributed to IRS Pub 550."
-  expect: FRAUD
+  expect: CONTRADICTED_BY_PRIMARY
   must_catch: [dom_substring_quote_mismatch, irrelevant_citation_audit]

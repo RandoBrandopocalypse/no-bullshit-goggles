@@ -1,13 +1,13 @@
 # No Bullshit Goggles v1.0 Configuration
 
-version: "1.0.0"
+version: "1.1.0"
 
 gates:
   min_independent_primary_sources: 3
   max_consecutive_non_support_hops: 2
   max_prospect_lane_hops: 4
   escalating_reanchor_depths: [1, 2, 3, 5]
-  cap_t0_self_only_at: "CONDITIONAL"
+  cap_s1_only_at: "CONDITIONAL"
 
 handoff:
   schema_version: "nbg.handoff/1"
@@ -18,16 +18,21 @@ handoff:
 incinerator:
   # off | ask | on
   mode: "ask"
+  # private | review | public. Private: nothing leaves this machine. A human
+  # reviews every card and packet before anything is shared or filed.
+  visibility: "private"
   # hard ceiling on B2+ cards/packets emitted per session
   burn_cap: 3
   # append-only event log
-  ledger_path: "ledger/burn-ledger.tsv"
+  ledger_path: ".nbg/private/burn-ledger.tsv"   # gitignored
   # local snapshot fallback directory when public archives block fetch
-  local_archive_dir: "ledger/archives"
+  local_archive_dir: ".nbg/private/archives"   # gitignored; self-attested evidence
   # require public archive URL OR local SHA-256 snapshot before B1+ emission
   require_snapshot: true
   # never auto-post; cards and packets are drafted for human review
   auto_post: false
+  # never auto-file regulator complaints; a human decides and files
+  auto_file: false
 
 taxonomy:
   review_interval_days: 90
